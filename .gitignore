@@ -1,0 +1,7 @@
+# Filled-in settings contain the API password
+config.env
+*.log
+__pycache__/
+*.pyc
+.venv/
+*.bak

@@ -1,0 +1,388 @@
+# Monitor tables Claude can read
+
+Every table in the Monitor API, by module. Use the names exactly as written here
+(`Module/Table`) in `config.env`:
+
+- `MONITOR_MODULES`: which modules are open.
+- `MONITOR_EXCLUDE_TABLES`: close single tables, e.g. `Common/Addresses`.
+- `MONITOR_ONLY_TABLES`: open **only** the tables listed (strictest option).
+- `MONITOR_HIDE_FIELDS`: remove fields whose name contains a word, e.g. `email,phone`.
+
+Marks: 🔒 always blocked (cannot be opened) · ⛔ closed by default in `config.env.template` · 👤 may contain personal data (names, contact details or free text) – consider closing it
+
+Modules open by default: Sales, Inventory, Purchase, Manufacturing, Common. Accounting is closed by default.
+
+## Sales (70 tables, open by default)
+
+- `Sales/BlanketOrderSales`
+- `Sales/BlanketOrderSalesRows`
+- `Sales/BlanketOrderSalesTypes`
+- `Sales/BusinessOpportunities`
+- `Sales/BusinessOpportunityActivities`
+- `Sales/BusinessOpportunityActivityTemplateRows`
+- `Sales/BusinessOpportunityActivityTemplates`
+- `Sales/BusinessOpportunityGroups`
+- `Sales/BusinessOpportunityReferences` 👤
+- `Sales/BusinessOpportunitySalesProcessSteps`
+- `Sales/BusinessOpportunityTypes`
+- `Sales/CountryDocumentSettings`
+- `Sales/CustomerAccountGroups`
+- `Sales/CustomerCountryDocumentSettings`
+- `Sales/CustomerDistricts`
+- `Sales/CustomerEmployeeSpans` 👤
+- `Sales/CustomerOrderActivities`
+- `Sales/CustomerOrderDeliveryRows`
+- `Sales/CustomerOrderInvoiceOrderRowDiscounts`
+- `Sales/CustomerOrderInvoiceRows`
+- `Sales/CustomerOrderInvoices`
+- `Sales/CustomerOrderOrderRowDiscounts`
+- `Sales/CustomerOrderPaymentPlanRows`
+- `Sales/CustomerOrderRowInflows`
+- `Sales/CustomerOrderRows`
+- `Sales/CustomerOrders`
+- `Sales/CustomerOrderShippingInformationRows`
+- `Sales/CustomerOrderTypes`
+- `Sales/CustomerPartLinks`
+- `Sales/CustomerRelationshipActivityTypes`
+- `Sales/CustomerRelationshipManagementActivities`
+- `Sales/Customers`
+- `Sales/CustomerStatuses`
+- `Sales/CustomerTypes`
+- `Sales/InvoiceLogs`
+- `Sales/OrderQuantityCustomerOrders`
+- `Sales/OtherCustomerNumbers`
+- `Sales/PackageRowPartLocations`
+- `Sales/PackageRows`
+- `Sales/QuoteActivities`
+- `Sales/QuoteOrderRowDiscounts`
+- `Sales/QuoteRows`
+- `Sales/Quotes`
+- `Sales/QuoteTypes`
+- `Sales/ReasonCodeLostQuotes`
+- `Sales/RelatedQuoteEntries`
+- `Sales/RelatedQuotes`
+- `Sales/SalesAgreementBases`
+- `Sales/SalesAgreementBasisRows`
+- `Sales/SalesAgreementRowInflows`
+- `Sales/SalesAgreementRows`
+- `Sales/SalesAgreements`
+- `Sales/SalesAgreementTypes`
+- `Sales/SalesPickingListRowQuantities`
+- `Sales/SalesPickingLists`
+- `Sales/SalesPrices`
+- `Sales/SalesProcessSteps`
+- `Sales/SalesProcessTemplateRows`
+- `Sales/SalesProcessTemplates`
+- `Sales/SellerGroups`
+- `Sales/ShipmentCustoms`
+- `Sales/ShipmentCustomsDocuments`
+- `Sales/ShipmentCustomsRows`
+- `Sales/ShipmentInformationSources`
+- `Sales/ShipmentPackageInformationPackageNumbers`
+- `Sales/ShipmentPackageInformations`
+- `Sales/Shipments`
+- `Sales/ShippingServices`
+- `Sales/ShippingTemplates`
+- `Sales/ValidityTimes`
+
+## Inventory (52 tables, open by default)
+
+- `Inventory/AbcCodes`
+- `Inventory/AdditionalIDsRecords`
+- `Inventory/AlloyQuantities`
+- `Inventory/Alloys`
+- `Inventory/CaseEntry`
+- `Inventory/CaseEntryActivities`
+- `Inventory/CaseEntryAdditionalCost`
+- `Inventory/CaseEntryLinks`
+- `Inventory/CaseEntryPartLinks`
+- `Inventory/CaseEntryPhases`
+- `Inventory/CaseManagementActivities`
+- `Inventory/CaseManagementCost`
+- `Inventory/CaseManagementPhases`
+- `Inventory/CaseManagementTemplateCosts`
+- `Inventory/CaseManagementTemplateNodes`
+- `Inventory/CaseManagementTemplates`
+- `Inventory/CaseManagementType`
+- `Inventory/EmissionFactors`
+- `Inventory/ExposureTimes`
+- `Inventory/GoodsTypes`
+- `Inventory/HyperLinks`
+- `Inventory/Locations`
+- `Inventory/OrderQuantityTemplates`
+- `Inventory/PackageTypes`
+- `Inventory/PartActivities`
+- `Inventory/PartActivityTypes`
+- `Inventory/PartCodes`
+- `Inventory/PartDefaultTransportLabels`
+- `Inventory/PartIdentityTypes`
+- `Inventory/PartImages`
+- `Inventory/PartLocationProductRecords`
+- `Inventory/PartLocations`
+- `Inventory/PartOtherIdentities`
+- `Inventory/PartPlanningInformation`
+- `Inventory/PartPurchaseControlDataRows`
+- `Inventory/PartPurchaseExpenseValues`
+- `Inventory/Parts`
+- `Inventory/PartTemplates`
+- `Inventory/PhysicalInventoryLists`
+- `Inventory/PhysicalInventoryRows`
+- `Inventory/PriceChangeLogs`
+- `Inventory/ProductRecordOperationReportings`
+- `Inventory/ProductRecords`
+- `Inventory/ProfitMarkups`
+- `Inventory/QuantityChanges`
+- `Inventory/SalesForecastRows`
+- `Inventory/SalesForecasts`
+- `Inventory/SalesOverheadMarkups`
+- `Inventory/StockBalanceChanges`
+- `Inventory/StockTransactions`
+- `Inventory/StorageOverheadMarkups`
+- `Inventory/UnplannedStockMovementReasonCodes`
+
+## Purchase (35 tables, open by default)
+
+- `Purchase/BlanketOrderPurchaseRows`
+- `Purchase/BlanketOrderPurchases`
+- `Purchase/BlanketOrderPurchaseTypes`
+- `Purchase/EimDocuments`
+- `Purchase/EimDocumentTypes`
+- `Purchase/Inquiries`
+- `Purchase/InquiryRows`
+- `Purchase/InquiryTypes`
+- `Purchase/ManufacturerPartLinks`
+- `Purchase/Manufacturers`
+- `Purchase/OrderQuantityPurchaseOrders`
+- `Purchase/OrderSuggestions`
+- `Purchase/OtherSupplierNumbers`
+- `Purchase/PackingTerms`
+- `Purchase/PurchaseOrderAdviceRowProductRecords`
+- `Purchase/PurchaseOrderAdviceRows`
+- `Purchase/PurchaseOrderAdvices`
+- `Purchase/PurchaseOrderAuthorizationListRows`
+- `Purchase/PurchaseOrderAuthorizationLists`
+- `Purchase/PurchaseOrderDeliveries`
+- `Purchase/PurchaseOrderDeliveryRowQuantities`
+- `Purchase/PurchaseOrderDeliveryRows`
+- `Purchase/PurchaseOrderInvoiceRows`
+- `Purchase/PurchaseOrderInvoices`
+- `Purchase/PurchaseOrderRows`
+- `Purchase/PurchaseOrders`
+- `Purchase/PurchaseOrderTypes`
+- `Purchase/ResponseTimes`
+- `Purchase/SupplierAccountGroups`
+- `Purchase/SupplierAccounts`
+- `Purchase/SupplierDistricts`
+- `Purchase/SupplierPartLinks`
+- `Purchase/Suppliers`
+- `Purchase/SupplierStatuses`
+- `Purchase/SupplierTypes`
+
+## Manufacturing (34 tables, open by default)
+
+- `Manufacturing/AlternativeOperationRows`
+- `Manufacturing/DrawingRevisions`
+- `Manufacturing/Drawings`
+- `Manufacturing/MaintenanceReportingRows`
+- `Manufacturing/MaintenanceReportings`
+- `Manufacturing/MaintenanceReportingSelectionRows`
+- `Manufacturing/ManualOperationStatuses`
+- `Manufacturing/ManufacturingOrderFormReports`
+- `Manufacturing/ManufacturingOrderMaterials`
+- `Manufacturing/ManufacturingOrderNodeDrawingRevisions`
+- `Manufacturing/ManufacturingOrderNodeDrawings`
+- `Manufacturing/ManufacturingOrderNodeReportings`
+- `Manufacturing/ManufacturingOrderNodes`
+- `Manufacturing/ManufacturingOrderOperationControlDataRows`
+- `Manufacturing/ManufacturingOrderOperationDays`
+- `Manufacturing/ManufacturingOrderOperationReportings`
+- `Manufacturing/ManufacturingOrderOperations`
+- `Manufacturing/ManufacturingOrders`
+- `Manufacturing/ManufacturingOrderTypes`
+- `Manufacturing/ManufacturingPickingListMaterials`
+- `Manufacturing/ManufacturingPickingLists`
+- `Manufacturing/MaterialRowReferenceNumbers`
+- `Manufacturing/MaterialRows`
+- `Manufacturing/OperationRowControlDataRows`
+- `Manufacturing/OperationRows`
+- `Manufacturing/OrderQuantityManufacturingOrderOperations`
+- `Manufacturing/OrderQuantityManufacturingOrders`
+- `Manufacturing/Preparations`
+- `Manufacturing/ProductionCalendarExceptions`
+- `Manufacturing/ReasonCodeTimeConsumptions`
+- `Manufacturing/WorkCenterCostFactorGroups`
+- `Manufacturing/WorkCenterManufacturingOrderFileTypes`
+- `Manufacturing/WorkCenterManufacturingPrintSettings`
+- `Manufacturing/WorkCenters`
+
+## Common (117 tables, open by default)
+
+- `Common/Addresses` 👤
+- `Common/ApplicationUserPrinters` 🔒
+- `Common/ApplicationUsers` 🔒
+- `Common/AuthorizerGroupRows`
+- `Common/AuthorizerGroups`
+- `Common/Authorizers`
+- `Common/AutoCompleteConfigurations`
+- `Common/BlobData` 🔒
+- `Common/BusinessContactBankAccounts` 🔒
+- `Common/BusinessContactNoteHistories` ⛔
+- `Common/BusinessContactReferences` 👤
+- `Common/Calendars`
+- `Common/CategoryComponents`
+- `Common/CategoryComponentValues`
+- `Common/CentralBankCodes`
+- `Common/Comments` 👤
+- `Common/CommunicationAddresses` 👤
+- `Common/Companies`
+- `Common/CompanyEmissionDetails`
+- `Common/CompanyOverheadTypes`
+- `Common/ConnectionProfiles` 🔒
+- `Common/Countries`
+- `Common/Currencies`
+- `Common/CurrencyExchangeRateChangeLogs`
+- `Common/CurrencyExchangeRates`
+- `Common/CurrencyExchangeTypes`
+- `Common/CustomQueries`
+- `Common/CustomQueryParameters`
+- `Common/CustomReportDefinitions`
+- `Common/CustomReportDisplayDefinitions`
+- `Common/DelegatedWork`
+- `Common/DeliveryAddresses` 👤
+- `Common/DeliveryAddressWarehouseInformations`
+- `Common/DeliveryMethods`
+- `Common/DeliveryTerms`
+- `Common/DeliveryTimes`
+- `Common/Departments`
+- `Common/DiscountCategories`
+- `Common/DiscountCategoryRows`
+- `Common/Discounts`
+- `Common/EdiBehaviors`
+- `Common/EdiChannelConfigurations`
+- `Common/EmploymentPeriods` 🔒
+- `Common/EntityChangeLogs` 🔒
+- `Common/EntityPropertyChanges` 🔒
+- `Common/ExtraFieldGroups`
+- `Common/ExtraFieldOptionTemplates`
+- `Common/ExtraFields`
+- `Common/ExtraFieldTemplates`
+- `Common/FilePaths`
+- `Common/FormReportConfigurations`
+- `Common/FormReportTranslationGroups`
+- `Common/FormReportTranslations`
+- `Common/FormTemplateRows`
+- `Common/FormTemplates`
+- `Common/FormTemplateSelectionRows`
+- `Common/LanguageCodes`
+- `Common/MeasuringTemplates`
+- `Common/MonitoringTaskRecipients`
+- `Common/MonitoringTaskRows`
+- `Common/MonitoringTasks`
+- `Common/OrderTransferSettings`
+- `Common/PartConfigurationComponentSnapshots`
+- `Common/PartConfigurationPresets`
+- `Common/PartConfigurationResults`
+- `Common/PartConfigurations`
+- `Common/PartConfigurationSelectionGroupResults`
+- `Common/PartConfigurationTemplates`
+- `Common/PartialQuantities`
+- `Common/PartUnitUsages`
+- `Common/PaymentMethods`
+- `Common/PaymentPlanTemplateRows`
+- `Common/PaymentPlanTemplates`
+- `Common/PaymentTerms`
+- `Common/PermissionGroups` 🔒
+- `Common/Permissions` 🔒
+- `Common/PersonManufacturingPrintSettings` 🔒
+- `Common/PersonRelatives` 🔒
+- `Common/Persons` 🔒
+- `Common/PriceLists`
+- `Common/Probabilities`
+- `Common/ProductGroups`
+- `Common/ProjectActivities`
+- `Common/ProjectActivityCalendarAppointments`
+- `Common/ProjectActivityRelations`
+- `Common/ProjectActivityTypes`
+- `Common/ProjectAggregates`
+- `Common/ProjectCostBudgets`
+- `Common/ProjectCostForecasts`
+- `Common/ProjectCostReportingEntries`
+- `Common/ProjectCostTypes`
+- `Common/ProjectGroups`
+- `Common/ProjectPhases`
+- `Common/ProjectPhaseTypes`
+- `Common/Projects`
+- `Common/ProjectTypes`
+- `Common/ReasonCodeDebitNotes`
+- `Common/ReasonCodes`
+- `Common/RejectionCodeItems`
+- `Common/RemotePartConfigurationRows`
+- `Common/RemotePartConfigurations`
+- `Common/Resellers`
+- `Common/Revisions`
+- `Common/Roles` 🔒
+- `Common/ServerPrinters`
+- `Common/StaggeredPrices`
+- `Common/StatisticalGoodsCodes`
+- `Common/Tags`
+- `Common/TariffAndServiceCodes`
+- `Common/TransactionTypeIntrastats`
+- `Common/TransferProfiles`
+- `Common/Units`
+- `Common/VatGroups`
+- `Common/VatRates`
+- `Common/WarehousePermissions` 🔒
+- `Common/Warehouses`
+- `Common/WriteOffCodes`
+
+## Accounting (41 tables, closed by default)
+
+- `Accounting/AccountingBudgetPeriods`
+- `Accounting/AccountingBudgets`
+- `Accounting/AccountingBudgetTypes`
+- `Accounting/AccountingYearPeriods`
+- `Accounting/AccountingYears`
+- `Accounting/Accounts`
+- `Accounting/AccountsPayableCashDiscountLevels`
+- `Accounting/AccountsPayables`
+- `Accounting/AccountsReceivableCashDiscountLevels`
+- `Accounting/AccountsReceivables`
+- `Accounting/AccountYearSettingCodingDimensionAvailabilities`
+- `Accounting/AccountYearSettings`
+- `Accounting/AccrualAccountingLedgers`
+- `Accounting/AccrualAccountingRows`
+- `Accounting/AccrualAccountings`
+- `Accounting/AllocationKeyResultRows`
+- `Accounting/AllocationKeys`
+- `Accounting/AutoAllocations`
+- `Accounting/BalanceRowDays`
+- `Accounting/Balances`
+- `Accounting/BankAccounts` 🔒
+- `Accounting/BookingRows`
+- `Accounting/Bookings`
+- `Accounting/BudgetCharts`
+- `Accounting/CodingDimensions`
+- `Accounting/CodingElements`
+- `Accounting/CodingEntries`
+- `Accounting/CodingEntryElements`
+- `Accounting/CodingRows`
+- `Accounting/Codings`
+- `Accounting/FixedAssetDepreciations`
+- `Accounting/FixedAssetGroups`
+- `Accounting/FixedAssets`
+- `Accounting/FixedAssetSales`
+- `Accounting/IncomingPayments`
+- `Accounting/OpeningBalances`
+- `Accounting/OutgoingPayments`
+- `Accounting/StandardAccounts`
+- `Accounting/VoucherRows`
+- `Accounting/Vouchers`
+- `Accounting/VoucherSeries`
+
+## Always blocked
+
+Besides the 🔒 tables above, these are always blocked or removed, whatever `config.env` says:
+
+- the TimeRecording module (if Monitor has it)
+- fields whose name contains: password, iban, bankaccount, bankgiro, plusgiro, swift, socialsecurity, personalidentity, personalnumber, personnummer, or is exactly bic, bicaddress, biccode
+- any write to Monitor (the server only reads)
